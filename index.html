@@ -1,0 +1,384 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Serial Scanner | HMV Edition</title><style>
+:root{color-scheme:light;--ink:#24212a;--muted:#716773;--accent:#ce2678;--line:#e8dce3;--bg:#faf4f7}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans",sans-serif}main{max-width:760px;margin:auto;padding:22px 15px 55px}header{padding:12px 3px 22px}h1{font-size:34px;line-height:1.15;letter-spacing:-.045em;margin:8px 0}h2{font-size:19px;margin:0 0 10px}h3{font-size:15px;margin:8px 0}p{margin:8px 0}.tag{font-size:12px;font-weight:800;letter-spacing:.09em;color:var(--accent)}.muted,small{font-size:13px;color:var(--muted)}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:19px;margin-bottom:14px}.row{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.actions>*{flex:1 1 110px}button,.primary{font:inherit;font-weight:650;border:1px solid var(--accent);border-radius:10px;background:var(--accent);color:white;cursor:pointer;padding:11px 12px;text-align:center;min-height:44px}button.secondary{background:white;color:var(--accent)}button:disabled{opacity:.42;cursor:default}a{color:var(--accent)}.wide{width:100%}input,textarea{font:inherit;color:var(--ink)}input[type=file]{width:100%;padding:14px 8px;border:1px dashed var(--accent);border-radius:10px;background:#fff7fb}input[type=text],input[type=number],textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;background:#fff;font-size:16px}input[type=number]{max-width:100px}input[type=checkbox],progress{accent-color:var(--accent)}progress{width:100%;height:12px}textarea{resize:vertical;font-family:ui-monospace,monospace}details{margin-top:10px}summary{cursor:pointer;font-weight:650;color:var(--accent)}.count{color:var(--accent);font-weight:800;font-size:18px}.source{border:1px solid var(--line);border-radius:10px;padding:9px;margin:8px 0}.stage{position:relative;touch-action:none;user-select:none;overflow:hidden}.stage canvas{width:100%;height:auto;display:block;pointer-events:none}.mark{position:absolute;border:2px solid var(--accent);background:#ce267822;color:#a51055;pointer-events:none;font-weight:bold}.preview{display:flex;gap:7px;overflow:auto;margin:9px 0}.preview img{width:72px;height:80px;object-fit:contain;border:1px solid var(--line);border-radius:7px}.result{border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0}.result.risk{border-left:4px solid #b42318}.result.invalid{border:2px solid #b42318}.result img{display:block;width:100%;max-height:160px;object-fit:contain;background:#f8f6f7;border-radius:5px;margin:9px 0}.serial{font-family:ui-monospace,monospace;font-size:clamp(16px,4vw,22px);letter-spacing:.06em;overflow-wrap:anywhere}.suspect{color:#b42318;font-weight:800;background:#fff0ef}.err{white-space:pre-line;color:#b42318;font-weight:650;font-size:13px}.notice{background:#faf4f7;padding:10px 12px;border-radius:9px;font-size:13px}.result .actions button{font-size:13px;padding:6px 8px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stats>div{background:var(--bg);padding:12px;text-align:center;border-radius:9px}.stats strong{display:block;font-size:23px;color:var(--accent)}.mono{font-family:ui-monospace,monospace}footer{font-size:12px;color:var(--muted)}[hidden]{display:none!important}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}html{scroll-behavior:smooth}
+.browser-tabs,.group-links{display:flex;flex-wrap:wrap;gap:8px}
+.browser-tabs button{flex:1 1 130px;width:auto;margin-top:8px;font-size:14px}
+.browser-tabs button[aria-expanded=true]{background:var(--accent);color:white}
+.guide{background:var(--bg);border-radius:10px;padding:10px 14px;margin:10px 0}
+.guide h3{font-size:16px;margin:4px 0}
+.group-links a{flex:1 1 200px;padding:8px;border:1px solid var(--line);border-radius:8px}
+.optional{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+.optional summary{font-size:14px;color:var(--accent)}
+.optional[open]>summary{margin-bottom:8px}
+.reuse-note{background:#fff1f7;border-left:3px solid var(--accent);border-radius:8px;padding:12px 14px;margin:8px 0 15px}
+.reuse-note strong{color:var(--accent);font-size:17px}
+.reuse-note p{font-size:14px;margin:3px 0 0}
+.daily-steps{font-size:15px;margin:6px 0 14px}
+.guide .setup{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px}
+.guide .setup ol{font-size:14px}
+#bookmarkCopy{width:100%;margin-top:10px}#bookmarkCode{font-size:12px;min-height:80px}#bookmarkStatus:empty{display:none}.browser-tabs button{min-height:44px}.section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px}.section-heading h2{margin:0}
+</style></head><body><main><header><div class="tag">UNOFFICIAL TOOL · HMV EDITION · V1.5 BETA</div><h1>Serial Scanner</h1><p>HMVイベント会場 予約商品お届け先登録の入力補助</p><p class="muted">非公式ツール・ログイン不要・半角英数字13桁（大小文字区別）</p></header>
+<section class="card"><h2>01　注意事項</h2><p>ご自身のカードのみ利用し、全てのコードを原本と照合してください。お届け先登録カードは1件、予約商品登録カードは最大30件です。</p><details><summary>プライバシー・利用上の注意</summary><p class="muted">画像・コードはブラウザ内で処理し、保存・送信する機能はありません。OCRライブラリとモデルは外部配信元から取得するため通信が必要です。HMVへの入力は利用者の操作で行い、住所入力への移行や登録確定は自動化しません。実カード・HMVのログイン後画面で未検証です。</p></details></section>
+<section class="card"><div class="row"><h2>02　お届け先登録カード</h2><span class="count" id="deliveryCount">0 / 1</span></div><p class="muted">配送先を登録するカードだけを選択してください。</p><input type="file" id="deliveryFiles" accept="image/*" aria-label="お届け先登録カード画像"><div class="preview" id="deliveryPreview"></div><div id="deliveryRegions"></div><button class="wide" id="deliveryScan" disabled>お届け先コードを読み取る</button><p id="deliveryStatus" role="status" class="muted"></p><progress id="deliveryProgress" max="1" value="0"></progress><div id="deliveryPositions"></div><div id="deliveryResults"></div><button class="secondary wide" id="deliveryManual">手入力で設定</button></section>
+<section class="card"><div class="row"><h2>03　予約商品登録カード</h2><span class="count" id="productCount">0 / 30</span></div><p class="muted">複数の写真・1枚に最大30件対応。カードを重ねる場合は白いシリアル欄全体を隠さず、反射や影を避けて撮影してください。</p><div class="row"><label for="expected">商品カードの予定件数（入力推奨）</label><input type="number" id="expected" min="1" max="30" placeholder="件数"></div><input type="file" id="productFiles" accept="image/*" multiple aria-label="商品登録カード画像"><div class="preview" id="productPreview"></div><div id="productRegions"></div><button class="wide" id="productScan" disabled>商品コードを一括読み取り</button><p id="productStatus" role="status" class="muted"></p><progress id="productProgress" max="1" value="0"></progress><details><summary>OCR設定（両方のカードに適用）</summary><p><label><input type="checkbox" id="precision" checked> 高精度モード（複数補正・別方式・文字再認識）</label></p><p><label><input type="checkbox" id="deskew" checked> 自動傾き補正</label></p></details><div class="row"><h3>商品コードの確認・修正</h3><label><input type="checkbox" id="riskOnly"> 要確認のみ表示</label></div><div id="productPositions"></div><div id="productResults"></div><div class="actions"><button class="secondary" id="productManual">＋ 手入力で追加</button><button class="secondary" id="bulkToggle">一括修正・追加</button></div><div id="bulkArea" hidden><p class="muted">商品コードを1行に1件。反映すると一覧を置き換えます（最大30件）。</p><textarea id="bulk" rows="6" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off"></textarea><button class="wide" id="bulkApply">一括反映</button><p class="err" id="bulkError"></p></div></section>
+<section class="card"><h2>04　最終確認・コピー</h2><div class="stats"><div><strong id="finalDeliveryCount">0</strong><small>お届け先 / 1件</small></div><div><strong id="finalProductCount">0</strong><small>商品 / 30件</small></div></div><p id="validation" role="status" class="err"></p><label><input id="reviewed" type="checkbox"> 全ての文字・件数を原本と照合しました</label><div class="actions"><button class="secondary" id="validate">入力内容をチェック</button><button id="copyAll" disabled>一括入力用コードをコピー</button></div><p class="muted">コピー形式：お届け先コード,商品コード1,商品コード2,…</p><textarea id="output" rows="3" readonly aria-label="一括入力用コード"></textarea><p id="copyStatus" class="muted" role="status"></p><details><summary>手動入力用の一覧</summary><h3>お届け先登録コード</h3><textarea id="deliveryOut" rows="1" readonly></textarea><button class="secondary wide" id="copyDelivery" disabled>お届け先コードをコピー</button><h3>予約商品登録コード</h3><textarea id="productOut" rows="5" readonly></textarea><button class="secondary wide" id="copyProducts" disabled>商品コードを改行区切りでコピー</button></details></section>
+<section class="card" id="official"><div class="section-heading"><h2>05　利用方法・HMVサイトへ入力</h2></div>
+<div class="reuse-note"><strong>初回設定は1回だけ！</strong><p>V1.5では実際のHMV登録画面のHTML構造に合わせて入力支援を修正しました。旧版のブックマークをご利用の方も、今回だけ設定コードをコピーし、URL欄を更新してください。</p></div>
+<h3>毎回の使い方</h3><ol class="daily-steps"><li>確認済みの一括入力用コードをコピー（お届け先1件＋商品最大30件）。</li><li>HMVのお届け先登録サイトを開き、STEP2のシリアル入力画面を表示する。</li><li>設定済みの「HMV一括入力」を実行して貼り付ける。</li><li>入力内容を原本と照合し、ご自身で「住所入力へ進む」を押す。</li></ol>
+<div class="group-links"><a href="https://yoyaku.hmv.co.jp/" rel="noopener noreferrer" target="_blank">HMV お届け先登録サイト ↗</a></div><p class="muted">STEP2専用の入力支援です。お届け先と商品のコードを混同しないよう確認してください。</p>
+<h3>ブラウザ別の使い方・初回設定</h3><div aria-label="ブラウザ別の説明" class="browser-tabs" role="group"><button aria-controls="guideSafari" aria-expanded="false" class="secondary" data-guide="safari" type="button">iPhone・Safari</button><button aria-controls="guideChrome" aria-expanded="false" class="secondary" data-guide="chrome" type="button">Android・Chrome</button><button aria-controls="guideGoogle" aria-expanded="false" class="secondary" data-guide="google" type="button">Googleアプリ</button></div>
+<div class="guide" hidden="" id="guideSafari"><h3>Safari</h3><p>公式登録ページでブックマーク一覧を開き、「HMV一括入力」をタップします。</p><details class="optional setup" id="setupSafari"><summary>初めての方：初回設定（1回だけ）</summary><ol><li>このページを共有ボタンからブックマークに追加します。名前は「HMV一括入力」にします。</li><li>下の設定コードをコピーします。</li><li>ブックマーク一覧の編集から、追加したブックマークのアドレス欄をコードに置き換えて保存します。</li></ol></details></div>
+<div class="guide" hidden="" id="guideChrome"><h3>Android Chrome</h3><p>公式登録ページを開いたまま、アドレスバーに「HMV一括入力」と入力し、検索せずブックマーク候補をタップします。</p><details class="optional setup" id="setupChrome"><summary>初めての方：初回設定（1回だけ）</summary><ol><li>Chromeでこのページを開き、「︙」→星マークでブックマークに追加します。</li><li>下の設定コードをコピーします。</li><li>「︙」→「ブックマーク」→追加した項目の「︙」→「編集」で、名前を「HMV一括入力」、URLをコピーしたコードに変更して保存します。</li></ol></details><p class="muted">候補が表示されない場合は手動入力してください。</p></div>
+<div class="guide" hidden="" id="guideGoogle"><h3>Googleアプリ</h3><p>アプリ内ブラウザでは実行できない場合があります。このツールと公式ページをChromeで開き直してください。</p><button class="secondary" id="showChrome" type="button">Chromeの説明を表示</button></div>
+<div hidden="" id="bookmarkPanel"><button class="secondary" id="bookmarkCopy" type="button">初回設定コードをコピー</button><p class="muted" id="bookmarkStatus" role="status"></p><details class="optional" id="bookmarkRaw"><summary>設定コードを表示（手動コピー用）</summary><textarea aria-label="ブックマークレットコード" id="bookmarkCode" readonly="" rows="3"></textarea></details></div>
+<details class="optional"><summary>入力できないとき・注意事項</summary><p class="muted">入力支援はHMVのSTEP2専用の試作です。入力済みの欄は上書きせず、同じコードが入っている場合は再利用します。登録ボタンは押しません。入力欄や項目追加が特定できない場合は停止します。公式サイトの登録上限・実機での自動入力は未確認です。入力できない場合は最終一覧から手動入力してください。ブックマークを削除した場合や対応仕様が変わった場合は再設定が必要です。</p></details></section><footer>Serial Scanner HMV Edition V1.5 BETA · 非公式ツール。再読み込みすると画像と入力結果が消えます。</footer></main><script src="https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script><script>
+'use strict';
+const $=id=>document.getElementById(id);
+async function imageCanvas(file){const url=URL.createObjectURL(file);try{const im=new Image();im.src=url;await im.decode();const scale=Math.min(1,3600/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*scale));c.height=Math.max(1,Math.round(im.naturalHeight*scale));const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height);return c;}finally{URL.revokeObjectURL(url);}}
+// Crop the original image using OCR word coordinates. No remote image processing.
+function crop(c,b,wide=false){if(!b)return '';const pad=12,px=wide?Math.max(pad,(b.x1-b.x0)/13*1.8):pad,x=Math.max(0,Math.floor(b.x0-px)),y=Math.max(0,Math.floor(b.y0)-pad),w=Math.min(c.width-x,Math.ceil(b.x1+px)-x),h=Math.min(c.height-y,Math.ceil(b.y1)+pad-y);if(w<=0||h<=0||!Number.isFinite(w+h))return '';const d=document.createElement('canvas');d.width=Math.min(w,1000);d.height=Math.max(1,Math.round(h*d.width/w));d.getContext('2d').drawImage(c,x,y,w,h,0,0,d.width,d.height);return d.toDataURL('image/jpeg',.88);}
+// OCR scores are indicators, not calibrated probabilities. Only map symbols when text matches exactly.
+const REVIEW_THRESHOLD=70;
+function symbolScores(symbols,code){
+ const chars=[];for(const sym of symbols||[]){const t=String(sym.text||'').replace(/\s/g,'');if(!t)continue;if(t.length!==1)return null;chars.push({t,score:Number.isFinite(sym.confidence)&&sym.confidence>=0&&sym.confidence<=100?sym.confidence:null});}
+ return chars.map(x=>x.t).join('')===code?chars.map(x=>x.score):null;
+}
+function dataSymbolScores(data,code){if(!code)return null;const syms=[];for(const b of data.blocks||[])for(const p of b.paragraphs||[])for(const l of p.lines||[])for(const w of l.words||[])syms.push(...(w.symbols||[]));return symbolScores(syms,code);}
+function sameSpot(a,b){if(!a.bbox||!b.bbox)return false;const A=a.bbox,B=b.bbox;const area=(q)=>Math.max(0,q.x1-q.x0)*Math.max(0,q.y1-q.y0);const overlap=Math.max(0,Math.min(A.x1,B.x1)-Math.max(A.x0,B.x0))*Math.max(0,Math.min(A.y1,B.y1)-Math.max(A.y0,B.y0));return overlap/Math.max(1,Math.min(area(A),area(B)))>.65;}
+// Geometry correction uses only local Canvas pixels.
+function canvas(w,h){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c;}
+function rotateCanvas(src,deg){const a=deg*Math.PI/180,co=Math.cos(a),si=Math.sin(a),w=src.width,h=src.height;const d=canvas(Math.ceil(Math.abs(w*co)+Math.abs(h*si)),Math.ceil(Math.abs(w*si)+Math.abs(h*co)));const ctx=d.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,d.width,d.height);ctx.translate(d.width/2,d.height/2);ctx.rotate(a);ctx.drawImage(src,-w/2,-h/2);return d;}
+function sampleCanvas(src,max){const s=Math.min(1,max/Math.max(src.width,src.height)),d=canvas(src.width*s,src.height*s);d.getContext('2d').drawImage(src,0,0,d.width,d.height);return d;}
+function grayPixels(c){const a=c.getContext('2d',{willReadFrequently:true}).getImageData(0,0,c.width,c.height).data,g=new Uint8Array(c.width*c.height);for(let i=0;i<g.length;i++)g[i]=Math.round(.299*a[i*4]+.587*a[i*4+1]+.114*a[i*4+2]);return g;}
+// Projection of near-horizontal edges, scored over +/- 25 degrees.
+function detectSkew(src){const d=sampleCanvas(src,700),w=d.width,h=d.height,g=grayPixels(d),pts=[];for(let y=2;y<h-2;y+=2)for(let x=2;x<w-2;x+=2){const p=y*w+x,dy=Math.abs(g[p+w]-g[p-w]),dx=Math.abs(g[p+1]-g[p-1]);if(dy>35&&dy>dx*.8)pts.push([x-w/2,y-h/2,Math.min(100,dy)]);}if(pts.length<50)return 0;const size=Math.ceil(Math.hypot(w,h))+8,mid=size/2;function score(a){const b=new Float64Array(size),s=Math.sin(a*Math.PI/180),co=Math.cos(a*Math.PI/180);for(const [x,y,v] of pts){const r=Math.round(mid+y*co-x*s);if(r>=0&&r<size)b[r]+=v;}let q=0;for(let i=2;i<size-2;i++){const z=(b[i-2]+2*b[i-1]+3*b[i]+2*b[i+1]+b[i+2])/9;q+=z*z;}return q;}const base=score(0);let best=base,angle=0;for(let a=-25;a<=25;a+=1){const q=score(a);if(q>best){best=q;angle=a;}}const coarse=angle;for(let a=coarse-.8;a<=coarse+.81;a+=.2){const q=score(a);if(q>best){best=q;angle=a;}}return best>base*1.12&&Math.abs(angle)>=.6?Math.round(angle*10)/10:0;}
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+function validQuad(q){if(q.length!==4)return false;let sign=0,area=0;for(let i=0;i<4;i++){const a=q[i],b=q[(i+1)%4],c=q[(i+2)%4],v=(b.x-a.x)*(c.y-b.y)-(b.y-a.y)*(c.x-b.x);if(Math.abs(v)<1e-7||sign&&Math.sign(v)!==sign)return false;sign=Math.sign(v);area+=a.x*b.y-a.y*b.x;}return sign>0&&area>0;}
+function release(c){if(c){c.width=1;c.height=1;}}
+
+function candidateRegions(data,c){
+ const list=[];
+ for(const block of data.blocks||[])for(const p of block.paragraphs||[])for(const l of p.lines||[]){
+  const words=(l.words||[]).filter(w=>String(w.text||'').trim());
+  for(const word of words){const t=String(word.text||'').trim(),b=word.bbox;
+   if(!b||!(/^[A-Za-z0-9]{13}$/.test(t)))continue;
+   const w=b.x1-b.x0,h=b.y1-b.y0;if(w<60||h<9||w/h<6*13/16||w/h>23*13/16)continue;
+   if(!Number.isFinite(word.confidence)||word.confidence<35)continue;
+   // Reject a word embedded in prose; accept a geometrically isolated word.
+   const near=words.some(other=>{if(other===word||!other.bbox)return false;const a=other.bbox,overlap=Math.min(a.y1,b.y1)-Math.max(a.y0,b.y0),gap=Math.max(0,a.x0-b.x1,b.x0-a.x1);return overlap>h*.45&&gap<h*1.1;});
+   if(near)continue;
+   const item={bbox:b,seed:t,strictFallback:true,confidence:word.confidence};if(!list.some(x=>sameSpot(x,item)))list.push(item);
+  }
+ }
+ return list.sort((a,b)=>a.bbox.y0-b.bbox.y0||a.bbox.x0-b.bbox.x0).slice(0,60);
+}
+// QR position only: local row bounds.
+function qrSerialQuad(q,w,h){
+ if(!validQuad(q))return null;
+ const [tl,tr,br,bl]=q,ux={x:((tr.x-tl.x)+(br.x-bl.x))/2,y:((tr.y-tl.y)+(br.y-bl.y))/2},uy={x:((bl.x-tl.x)+(br.x-tr.x))/2,y:((bl.y-tl.y)+(br.y-tr.y))/2};
+ const a=Math.hypot(ux.x,ux.y),b=Math.hypot(uy.x,uy.y);if(a<12||b<12||a/b<.55||a/b>1.8)return null;
+ const center={x:(tl.x+tr.x+br.x+bl.x)/4,y:(tl.y+tr.y+br.y+bl.y)/4};
+ const at=(u,v)=>({x:center.x+(u-.5)*ux.x+(v-.5)*uy.x,y:center.y+(u-.5)*ux.y+(v-.5)*uy.y});
+ const out=[at(-.40-5.45*13/16,.20),at(-.40,.20),at(-.40,.91),at(-.40-5.45*13/16,.91)];
+ if(!validQuad(out)||out.some(p=>p.x<0||p.y<0||p.x>w-1||p.y>h-1))return null;
+ return out.map(p=>({x:p.x/(w-1),y:p.y/(h-1)}));
+}
+function qrTargets(src){
+ if(typeof window.jsQR!=='function')return [];
+ const d=sampleCanvas(src,1800),w=d.width,h=d.height,ctx=d.getContext('2d',{willReadFrequently:true}),found=[];
+ const sx=(src.width-1)/Math.max(1,w-1),sy=(src.height-1)/Math.max(1,h-1);
+ const scan=(x,y,tw,th,limit)=>{if(tw<30||th<30)return;for(let j=0;j<limit&&found.length<40;j++){
+   const rgba=ctx.getImageData(x,y,tw,th);let hit;try{hit=window.jsQR(rgba.data,tw,th,{inversionAttempts:'dontInvert'});}catch{return;}if(!hit?.location)break;
+   const l=hit.location,q=[l.topLeftCorner,l.topRightCorner,l.bottomRightCorner,l.bottomLeftCorner].map(p=>({x:p.x+x,y:p.y+y}));if(q.some(p=>!Number.isFinite(p.x+p.y)))break;
+   const minX=Math.min(...q.map(p=>p.x)),maxX=Math.max(...q.map(p=>p.x)),minY=Math.min(...q.map(p=>p.y)),maxY=Math.max(...q.map(p=>p.y)),pad=Math.max(3,(maxX-minX)*.15);
+   ctx.fillStyle='white';ctx.fillRect(Math.floor(minX-pad),Math.floor(minY-pad),Math.ceil(maxX-minX+2*pad),Math.ceil(maxY-minY+2*pad));
+   const full=q.map(p=>({x:p.x*sx,y:p.y*sy})),quad=qrSerialQuad(full,src.width,src.height);if(!quad)continue;
+   const box={x0:Math.min(...quad.map(p=>p.x*(src.width-1))),y0:Math.min(...quad.map(p=>p.y*(src.height-1))),x1:Math.max(...quad.map(p=>p.x*(src.width-1))),y1:Math.max(...quad.map(p=>p.y*(src.height-1)))};
+   const item={bbox:box,quad,qr:true};if(!found.some(f=>sameSpot(f,item)))found.push(item);
+ }};
+ try{scan(0,0,w,h,12);
+ // Overlapping tiles recover small or repeated QR codes which a whole-photo scan misses.
+ const landscape=w>h,step=Math.max(1,Math.floor((landscape?w:h)/5)),span=step*2;
+ for(let i=0;i<5;i++){const off=i*step;if(landscape)scan(off,0,Math.min(span,w-off),h,8);else scan(0,off,w,Math.min(span,h-off),8);}
+ return found.sort((a,b)=>a.bbox.y0-b.bbox.y0||a.bbox.x0-b.bbox.x0);
+ }finally{release(d);}
+}
+// Find the printed serial line from glyph geometry, without decoding any text or QR payload.
+function findPrintedRows(g,w,h){
+ const n=w*h,mask=new Uint8Array(n),queue=new Int32Array(n),comps=[];
+ // On this ticket the serial ink is dark gray on light paper. Ignore colored fabric using local contrast as well as the component shape.
+ const stride=w+1,integral=new Uint32Array(stride*(h+1));
+ for(let y=0;y<h;y++){let s=0;for(let x=0;x<w;x++){s+=g[y*w+x];integral[(y+1)*stride+x+1]=integral[y*stride+x+1]+s;}}
+ const radius=Math.max(8,Math.round(Math.min(w,h)*.012));
+ for(let y=0;y<h;y++){const y0=Math.max(0,y-radius),y1=Math.min(h,y+radius+1);for(let x=0;x<w;x++){const x0=Math.max(0,x-radius),x1=Math.min(w,x+radius+1),m=(integral[y1*stride+x1]-integral[y0*stride+x1]-integral[y1*stride+x0]+integral[y0*stride+x0])/((y1-y0)*(x1-x0));if(m>105&&g[y*w+x]<Math.min(170,m*.75,m-25))mask[y*w+x]=1;}}
+ const minH=Math.max(8,Math.round(Math.min(w,h)*.009)),maxH=Math.min(w,h)*.095;
+ for(let i=0;i<n;i++){if(!mask[i])continue;let head=0,tail=1,x0=w,x1=0,y0=h,y1=0;queue[0]=i;mask[i]=0;
+ while(head<tail){const p=queue[head++],x=p%w,y=(p/w)|0;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy||x+dx<0||x+dx>=w||y+dy<0||y+dy>=h)continue;const j=p+dy*w+dx;if(mask[j]){mask[j]=0;queue[tail++]=j;}}}
+ const cw=x1-x0+1,ch=y1-y0+1;if(ch<minH||ch>maxH||cw<2||cw/ch>1.2||cw/ch<.10||tail/(cw*ch)<.12||tail/(cw*ch)>.90)continue;
+ comps.push({x0,x1,y0,y1,x:(x0+x1)/2,y:(y0+y1)/2,h:ch,w:cw});}
+ comps.sort((a,b)=>a.x-b.x);const rows=[];
+ function med(a){const b=[...a].sort((x,y)=>x-y);return b[Math.floor(b.length/2)];}
+ for(let i=0;i<comps.length;i++){const a=comps[i];for(let j=i+1;j<comps.length;j++){const b=comps[j],dx=b.x-a.x;if(dx>a.h*2.1)break;if(dx<a.h*.35||Math.abs(b.y-a.y)>dx*.46+2||b.h/a.h<.70||b.h/a.h>1.4)continue;
+ const slope=(b.y-a.y)/dx;if(Math.abs(slope)>.46)continue;const h0=(a.h+b.h)/2;
+ const line=[];for(let k=i;k<comps.length;k++){const c=comps[k];if(c.x-a.x>h0*23*13/16)break;if(c.h/h0<.70||c.h/h0>1.4||Math.abs(c.y-a.y-(c.x-a.x)*slope)>h0*.32)continue;line.push(c);}
+ // Break at a gap; one glyph may be missed but do not concatenate distant prose.
+ const seq=[];for(const c of line){if(seq.length&&c.x-seq.at(-1).x>h0*2.05)break;if(seq.length&&c.x-seq.at(-1).x<h0*.22)continue;seq.push(c);}
+ if(seq.length<10||seq.length>15)continue;const hh=med(seq.map(c=>c.h)),gaps=seq.slice(1).map((c,k)=>c.x-seq[k].x),pitch=med(gaps);if(pitch/hh<.53||pitch/hh>1.18||gaps.filter(z=>Math.abs(z-pitch)>pitch*.32).length>2)continue;
+ const first=seq[0],last=seq.at(-1),span=last.x-first.x;if(span/hh<9*12/15||span/hh>17*12/15)continue;
+ // Refit the centerline to all glyphs, not just the first two.
+ const mx=seq.reduce((s,c)=>s+c.x,0)/seq.length,my=seq.reduce((s,c)=>s+c.y,0)/seq.length,sl=seq.reduce((s,c)=>s+(c.x-mx)*(c.y-my),0)/Math.max(1,seq.reduce((s,c)=>s+(c.x-mx)**2,0));
+ if(Math.abs(sl)>.46||seq.some(c=>Math.abs(c.y-my-sl*(c.x-mx))>hh*.26))continue;
+ const left=first.x0-pitch*1.3,right=last.x1+pitch*1.3,mid=x=>my+sl*(x-mx);
+ // QR texture to the right: alternating dark/light pixels, in a tall square-ish neighborhood.
+ // This is independent of payload decoding and tolerates an obscured QR top edge.
+ let best=0;for(let off=.4;off<=4.6;off+=.55){const x0=Math.round(last.x1+hh*off),x1=Math.min(w-1,Math.round(x0+hh*2.6));if(x1-x0<hh*1.8)continue;let hits=0,valid=0;for(let dy=-1.1;dy<=1.1;dy+=.20){const y=Math.round(mid(x0)+dy*hh);if(y<0||y>=h)continue;let changes=0,dark=0,prev=-1,light=0;for(let x=x0;x<x1;x++){const p=g[y*w+x];if(p>150)light++;const bit=p<120?1:0;dark+=bit;if(prev>=0&&bit!==prev)changes++;prev=bit;}valid++;if(changes>=8&&dark/(x1-x0)>.20&&dark/(x1-x0)<.80&&light/(x1-x0)>.14)hits++;}best=Math.max(best,hits/Math.max(1,valid));}
+ if(best<.45)continue;
+ const top=hh*.82,bot=hh*.82,q=[{x:left,y:mid(left)-top},{x:right,y:mid(right)-top},{x:right,y:mid(right)+bot},{x:left,y:mid(left)+bot}];if(q.some(p=>p.x<0||p.x>=w||p.y<0||p.y>=h))continue;
+ const bbox={x0:left,x1:right,y0:Math.min(q[0].y,q[1].y),y1:Math.max(q[2].y,q[3].y)};
+ const score=seq.length*4+best*10-Math.abs(seq.length-13)*5;
+ const item={q,bbox,score,n:seq.length,texture:best};const old=rows.findIndex(r=>Math.abs((r.bbox.y0+r.bbox.y1-bbox.y0-bbox.y1)/2)<hh*.8&&Math.min(r.bbox.x1,right)-Math.max(r.bbox.x0,left)>(right-left)*.65);if(old<0)rows.push(item);else if(rows[old].score<score)rows[old]=item;
+ }}return rows.sort((a,b)=>a.bbox.y0-b.bbox.y0);
+}
+
+function printedTargets(src){
+ const d=sampleCanvas(src,1800);try{const rows=findPrintedRows(grayPixels(d),d.width,d.height),sx=(src.width-1)/Math.max(1,d.width-1),sy=(src.height-1)/Math.max(1,d.height-1);return rows.map(r=>({printed:true,quad:r.q.map(p=>({x:p.x/Math.max(1,d.width-1),y:p.y/Math.max(1,d.height-1)})),bbox:{x0:r.bbox.x0*sx,x1:r.bbox.x1*sx,y0:r.bbox.y0*sy,y1:r.bbox.y1*sy}}));}finally{release(d);}
+}
+function sameRow(a,b){if(sameSpot(a,b))return true;const A=a.bbox,B=b.bbox;if(!A||!B)return false;const overlap=Math.min(A.x1,B.x1)-Math.max(A.x0,B.x0),small=Math.min(A.x1-A.x0,B.x1-B.x0),dy=Math.abs(A.y0+A.y1-B.y0-B.y1)/2;return overlap>small*.65&&dy<Math.max(A.y1-A.y0,B.y1-B.y0)*.57;}
+
+function orientedCrop(src,t,extraLeft=0,extraRight=0){
+ const q=t.quad.map(p=>({x:p.x*(src.width-1),y:p.y*(src.height-1)}));const angle=$('deskew').checked?Math.atan2(q[1].y-q[0].y,q[1].x-q[0].x):0,co=Math.cos(angle),si=Math.sin(angle);const center={x:q.reduce((n,p)=>n+p.x,0)/4,y:q.reduce((n,p)=>n+p.y,0)/4};const r=q.map(p=>({x:(p.x-center.x)*co+(p.y-center.y)*si,y:-(p.x-center.x)*si+(p.y-center.y)*co}));const x0=Math.min(...r.map(p=>p.x)),x1=Math.max(...r.map(p=>p.x)),y0=Math.min(...r.map(p=>p.y)),y1=Math.max(...r.map(p=>p.y));const pitch=(x1-x0)/13,left=pitch*extraLeft,right=pitch*extraRight;const d=canvas(x1-x0+left+right+4,y1-y0+4),ctx=d.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,d.width,d.height);ctx.translate(2-x0+left,2-y0);ctx.rotate(-angle);ctx.drawImage(src,-center.x,-center.y);return d;
+}
+function segment(c,b,mode){
+ const x=Math.max(0,Math.floor(b.x0)),y=Math.max(0,Math.floor(b.y0)),w=Math.min(c.width-x,Math.ceil(b.x1)-x),h=Math.min(c.height-y,Math.ceil(b.y1)-y);
+ if(w<1||h<1)throw Error('範囲が空です');
+ const scale=Math.min(3,Math.max(1,1400/w),2000/w,600/h),cw=Math.max(1,Math.round(w*scale)),ch=Math.max(1,Math.round(h*scale));
+ const d=document.createElement('canvas');d.width=cw+40;d.height=ch+40;const ctx=d.getContext('2d',{willReadFrequently:true});ctx.fillStyle='white';ctx.fillRect(0,0,d.width,d.height);ctx.drawImage(c,x,y,w,h,20,20,cw,ch);
+ if(mode==='局所二値化'){adaptiveInk(ctx,20,20,cw,ch);return d;}
+ if(mode!=='原画像'){const img=ctx.getImageData(20,20,cw,ch),a=img.data,hist=new Uint32Array(256);for(let j=0;j<a.length;j+=4){const g=Math.round(.299*a[j]+.587*a[j+1]+.114*a[j+2]);a[j]=a[j+1]=a[j+2]=g;hist[g]++;}let lo=0,hi=255,n=0;while(lo<254&&(n+=hist[lo])<cw*ch*.02)lo++;n=0;while(hi>lo+1&&(n+=hist[hi])<cw*ch*.02)hi--;let threshold=128;if(mode==='二値化'){let sum=0;for(let k=0;k<256;k++)sum+=k*hist[k];let left=0,ls=0,best=-1;for(let k=0;k<256;k++){left+=hist[k];ls+=k*hist[k];const right=cw*ch-left;if(!left||!right)continue;const v=left*right*(ls/left-(sum-ls)/right)**2;if(v>best){best=v;threshold=k;}}}for(let j=0;j<a.length;j+=4){const g=a[j];const v=mode==='二値化'?(g<=threshold?0:255):Math.max(0,Math.min(255,(g-lo)*255/Math.max(20,hi-lo)));a[j]=a[j+1]=a[j+2]=v;}ctx.putImageData(img,20,20);}
+ return d;
+}
+function adaptiveInk(ctx,x,y,w,h){const im=ctx.getImageData(x,y,w,h),a=im.data,n=w+1,I=new Float64Array(n*(h+1)),Q=new Float64Array(n*(h+1)),g=new Uint8Array(w*h);for(let j=0;j<h;j++){let sum=0,sq=0;for(let i=0;i<w;i++){const k=j*w+i,v=Math.round(.299*a[k*4]+.587*a[k*4+1]+.114*a[k*4+2]);g[k]=v;sum+=v;sq+=v*v;const t=(j+1)*n+i+1;I[t]=I[t-n]+sum;Q[t]=Q[t-n]+sq;}}const r=Math.max(8,Math.min(45,Math.round(h*.22)));for(let j=0;j<h;j++)for(let i=0;i<w;i++){const x0=Math.max(0,i-r),x1=Math.min(w,i+r+1),y0=Math.max(0,j-r),y1=Math.min(h,j+r+1),area=(x1-x0)*(y1-y0),sum=I[y1*n+x1]-I[y0*n+x1]-I[y1*n+x0]+I[y0*n+x0],sq=Q[y1*n+x1]-Q[y0*n+x1]-Q[y1*n+x0]+Q[y0*n+x0],m=sum/area,sd=Math.sqrt(Math.max(0,sq/area-m*m)),t=m*(1+.24*(sd/128-1)),k=(j*w+i)*4,v=g[j*w+i]<t?0:255;a[k]=a[k+1]=a[k+2]=v;}ctx.putImageData(im,x,y);}
+function lineCode(text){const raw=String(text||'').trim();if(/[\r\n]/.test(raw)||!/^[A-Za-z0-9 \t]+$/.test(raw))return null;const s=raw.replace(/[ \t]/g,'');return /^[A-Za-z0-9]{13}$/.test(s)?s:null;}
+function lineSymbols(data,code){if(!code)return null;const a=[];for(const b of data.blocks||[])for(const p of b.paragraphs||[])for(const l of p.lines||[])for(const w of l.words||[])for(const g of w.symbols||[])if(String(g.text||'').trim())a.push(g);return a.length===13&&a.map(g=>g.text).join('')===code&&a.every(g=>g.bbox)?a:null;}
+function rankVotes(votes,checks=[]){const m=new Map();for(const v of votes){if(!v.code)continue;const o=m.get(v.code)||{code:v.code,n:0,max:null,engines:new Set(),glyph:0};o.n++;o.engines.add(v.engine);if(Number.isFinite(v.confidence))o.max=Math.max(o.max??0,v.confidence);m.set(v.code,o);}for(const o of m.values()){for(const g of checks)if(g.code&&o.code[g.index]===g.code)o.glyph++;o.score=o.n+.75*o.engines.size+1.25*o.glyph;}return [...m.values()].sort((a,b)=>b.score-a.score||(b.max??-1)-(a.max??-1));}
+const OCR_CHARS='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+async function readPass(worker,d,psm,engine){await worker.setParameters({tessedit_pageseg_mode:String(psm),tessedit_char_whitelist:OCR_CHARS});const res=(await worker.recognize(d,{}, {text:true,blocks:true})).data;const code=lineCode(res.text);return {code,confidence:res.confidence,scores:dataSymbolScores(res,code),symbols:lineSymbols(res,code),engine};}
+function glyphCrop(src,b){const x=Math.max(0,Math.floor(b.x0)),y=Math.max(0,Math.floor(b.y0)),w=Math.min(src.width-x,Math.ceil(b.x1)-x),h=Math.min(src.height-y,Math.ceil(b.y1)-y);if(w<3||h<6)return null;const scale=100/h,d=canvas(Math.round(w*scale)+36,136),ctx=d.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,d.width,d.height);ctx.drawImage(src,x,y,w,h,18,18,w*scale,100);return d;}
+async function reread(worker,c,r,index,precise,legacy){
+ const b=r.bbox,h=b.y1-b.y0,pad=r.manual?0:Math.max(3,Math.round(h*.30));const box={x0:b.x0-pad,y0:b.y0-pad,x1:b.x1+pad,y1:b.y1+pad};
+ const votes=[],glyphChecks=[],focusChecks=[];let aligned=null,source=c,area=box,ref=null,secondaryMissing=precise&&!legacy;
+ try{
+ if($('deskew').checked&&!r.aligned){const raw=segment(c,box,'原画像');try{const angle=detectSkew(raw);if(angle){aligned=rotateCanvas(raw,-angle);source=aligned;area={x0:0,y0:0,x1:aligned.width,y1:aligned.height};}}finally{release(raw);}}
+ const modes=precise?[['原画像',7],['原画像',13],['濃淡補正',7],['濃淡補正',13],['局所二値化',13]]:[['原画像',7]];
+ for(const [mode,psm] of modes){let d;try{d=segment(source,area,mode);const v=await readPass(worker,d,psm,'LSTM');votes.push(v);if(v.symbols&&(!ref||((v.confidence??-1)>(ref.vote.confidence??-1)))){if(ref)release(ref.img);ref={vote:v,img:d};d=null;}}finally{release(d);}}
+ if(precise&&legacy){let d;try{d=segment(source,area,'原画像');votes.push(await readPass(legacy,d,7,'Legacy'));}catch(e){secondaryMissing=true;}finally{release(d);}}
+ const initial=rankVotes(votes),top=initial[0];
+ if(precise&&ref&&top){const checkWorker=legacy&&!secondaryMissing?legacy:worker;const differing=Array.from({length:13},(_,i)=>i).filter(i=>initial.some(v=>v.code[i]!==top.code[i])||/[792Z]/.test(top.code[i])||(Number.isFinite(ref.vote.scores?.[i])&&ref.vote.scores[i]<85));
+ for(const i of differing){let d;try{d=glyphCrop(ref.img,ref.vote.symbols[i].bbox);if(!d)continue;await checkWorker.setParameters({tessedit_pageseg_mode:'10',tessedit_char_whitelist:OCR_CHARS});const result=(await checkWorker.recognize(d,{}, {text:true})).data;const t=String(result.text||'').trim();glyphChecks.push({index:i,code:/^[A-Za-z0-9]$/.test(t)?t:null,confidence:result.confidence});}catch(e){glyphChecks.push({index:i,code:null});}finally{release(d);}}
+ }
+ if(precise&&ref&&top){let original;try{original=segment(source,area,'原画像');for(let i=0;i<13;i++){if(!initial.some(v=>/[2Z]/.test(v.code[i])))continue;const b=ref.vote.symbols[i].bbox;let g;try{g=glyphCrop(original,b);if(!g)continue;const results=[];for(const [w,mode] of [[worker,'原画像'],[worker,'濃淡補正'],...(legacy&&!secondaryMissing?[[legacy,'原画像']]:[])]){let d;try{d=segment(g,{x0:0,y0:0,x1:g.width,y1:g.height},mode);await w.setParameters({tessedit_pageseg_mode:'10',tessedit_char_whitelist:'2Z'});const data=(await w.recognize(d,{}, {text:true})).data,t=String(data.text||'').trim();if(/^[2Z]$/.test(t)&&Number.isFinite(data.confidence)&&data.confidence>=65)results.push(t);}catch{}finally{release(d);}}const n2=results.filter(t=>t==='2').length,nZ=results.filter(t=>t==='Z').length;focusChecks.push({index:i,code:Math.max(n2,nZ)>=2&&Math.min(n2,nZ)===0?(n2?'2':'Z'):null,conflict:n2>0&&nZ>0});}finally{release(g);}}}finally{release(original);}}
+ const ranking=rankVotes(votes,[...glyphChecks.filter(g=>(g.confidence??0)>=65),...focusChecks.filter(g=>g.code)]),best=ranking[0];const legacyVotes=votes.filter(v=>v.engine==='Legacy'),engineConflict=legacyVotes.some(v=>v.code!==best?.code);
+ return {code:best?.code||'',photo:index+1,confidence:best?.max??null,crop:crop(c,box,true),bbox:b,pass:r.manual?'範囲指定・行＋文字認識':'自動検出・行＋文字認識',alternatives:ranking.slice(1).map(x=>x.code),agreement:best?.n||0,total:votes.length,votes:votes.map(({symbols,...v})=>v),glyphChecks,focusChecks,secondaryMissing,engineConflict,glyphMissing:precise&&!ref,tie:ranking.length>1&&ranking[0].score===ranking[1].score,manual:r.manual};
+ }finally{release(aligned);if(ref)release(ref.img);}
+}
+const valid=s=>typeof s==='string'&&/^[A-Za-z0-9]{13}$/.test(s), groups={delivery:{max:1,rows:[],sources:[],urls:[]},product:{max:30,rows:[],sources:[],urls:[]}};
+let busy=false, showErrors=false;
+function node(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e;}
+function button(text,fn){const b=node('button',text,'secondary');b.type='button';b.onclick=fn;return b;}
+function changed(){ $('reviewed').checked=false;$('copyStatus').textContent=''; refresh(); }
+function dataRow(code='',props={}){return {...props,code,value:code,manualEntry:props.manualEntry??!props.crop};}
+function getValues(k){return groups[k].rows.map(r=>r.value.trim());}
+function issues(){const d=getValues('delivery'),p=getValues('product'),all=[...d,...p],errors=[];if(d.length!==1||!valid(d[0]||''))errors.push('お届け先登録コードを13桁で1件入力してください。');if(!p.length||p.length>30)errors.push('商品コードを1〜30件入力してください。');const bad=p.map((v,i)=>valid(v)?null:i+1).filter(Boolean);if(bad.length)errors.push('商品コードの形式エラー：'+bad.join('、')+'番');const dup=all.filter((v,i)=>v&&all.indexOf(v)!==i);if(dup.length)errors.push('重複コードがあります。');const exp=$('expected').value;if(exp&&(!Number.isInteger(Number(exp))||Number(exp)<1||Number(exp)>30||Number(exp)!==p.length))errors.push('商品コード件数と予定件数を確認してください。');return errors;}
+function rowError(k,r){const v=r.value.trim();if(!valid(v))return '13桁の半角英数字を入力してください。';const all=[...getValues('delivery'),...getValues('product')];if(all.filter(x=>x===v).length>1)return '重複しています。';return '';}
+function assess(r){
+ const code=r.code||'',votes=r.votes||[],reasons=Array.from({length:code.length},()=>[]),scores=Array(code.length).fill(null),notes=[],info=[];
+ const valid=votes.filter(v=>v.code),agreeing=valid.filter(v=>v.code===code&&Array.isArray(v.scores)&&v.scores.length===code.length),agree=valid.filter(v=>v.code===code).length;
+ for(let i=0;i<code.length;i++){
+  const v=agreeing.map(x=>x.scores[i]).filter(Number.isFinite).sort((a,b)=>a-b);if(v.length)scores[i]=v.length%2?v[(v.length-1)/2]:(v[v.length/2-1]+v[v.length/2])/2;
+  if(v.length>=2&&scores[i]<REVIEW_THRESHOLD)reasons[i].push('文字別信頼度中央値 '+Math.round(scores[i]));
+  const alt=[...new Set(valid.filter(x=>x.code.length===code.length&&x.code[i]!==code[i]).map(x=>x.code[i]))];if(alt.length)reasons[i].push('別の認識候補：'+alt.join(' / '));
+ }
+ if(!code)notes.push('13桁を認識できませんでした。原本から入力してください。');
+ if(r.strictFallback)notes.push('位置未確認：シリアル欄か確認してください。');
+ if(code&&agree<2&&r.total>1)notes.push('有効な一致が2回未満です');
+ if(code&&Number.isFinite(r.confidence)&&r.confidence<55)notes.push('全体のOCR信頼度が低い');
+ if(r.tie)notes.push('候補の判定が拮抗しています');
+ for(const g of r.glyphChecks||[]){if(g.index>=code.length)continue;if(g.code&&g.code!==code[g.index]&&(g.confidence??100)>=65)reasons[g.index].push('1文字再認識：'+g.code);}
+ for(const g of r.focusChecks||[]){if(g.index>=code.length)continue;if(g.code&&g.code!==code[g.index])reasons[g.index].push('2/Z再判定：'+g.code);else if(g.conflict)reasons[g.index].push('2/Z再判定が不一致');}
+ if(r.total&&valid.length<r.total)info.push('未認識の試行 '+(r.total-valid.length)+'回');
+ if(code&&scores.some(v=>v===null))info.push('一部の文字別信頼度は取得できませんでした');
+ if(r.secondaryMissing)info.push('別方式OCRは利用不可');if(r.glyphMissing)info.push('1文字認識の位置情報なし');
+ if(r.glyphChecks?.some(g=>!g.code))info.push('1文字再認識で判別不能な試行あり');
+ const flagged=reasons.some(a=>a.length),rowRisk=!!code&&notes.length>0&&!flagged;
+ return {reasons,scores,notes,info,rowRisk,risky:flagged||notes.length>0};
+}
+function risks(r){return assess(r).reasons;}
+function risky(r){return !valid(r.value.trim())||(!r.manualEntry&&assess(r).risky);}
+function refresh(){const d=getValues('delivery'),p=getValues('product'),err=issues(),ok=!err.length&&$('reviewed').checked&&!busy;$('deliveryCount').textContent=d.length+' / 1';$('productCount').textContent=p.length+' / 30';$('finalDeliveryCount').textContent=d.filter(valid).length;$('finalProductCount').textContent=p.filter(valid).length;$('validation').textContent=err.join('\n');$('output').value=ok?[...d,...p].join(','):'';$('deliveryOut').value=ok?d[0]:'';$('productOut').value=ok?p.join('\n'):'';for(const id of ['copyAll','copyDelivery','copyProducts'])$(id).disabled=!ok;$('reviewed').disabled=busy||!!err.length;for(const [k,g] of Object.entries(groups)){$(k+'Scan').disabled=busy||!g.sources.length;$(k+'Files').disabled=busy;$(k+'Manual').disabled=busy||g.rows.length>=g.max;} $('bulkApply').disabled=busy;$('bulkToggle').disabled=busy;$('precision').disabled=busy;$('deskew').disabled=busy;}
+function render(k){const g=groups[k],host=$(k+'Results');host.replaceChildren();g.rows.forEach((r,i)=>{const risk=risky(r),error=rowError(k,r);if(k==='product'&&$('riskOnly').checked&&!risk&&!error)return;const box=node('div',null,'result'+(risk?' risk':'')+(showErrors&&error?' invalid':''));box.dataset.index=i;const top=node('div',null,'row');top.append(node('strong',k==='delivery'?'お届け先コード':`商品コード ${String(i+1).padStart(2,'0')}`),node('small',r.photo?'写真 '+r.photo:'手入力'));box.append(top);if(r.pass)box.append(node('p',r.pass,'muted'));if(r.crop){const im=node('img');im.src=r.crop;im.alt='読み取り位置の原画像';box.append(im);}if(r.code){const line=node('div',null,'serial'),flags=risks(r);[...r.code].forEach((c,j)=>{const s=node('span',c,flags[j]?.length?'suspect':'');s.title=(flags[j]||[]).join(' / ');line.append(s);});box.append(line);if(risk)box.append(node('p','要確認：赤字・大文字小文字を含め原本と照合してください。'+(assess(r).notes.length?' '+assess(r).notes.join(' / '):''),'err'));}else if(!r.manualEntry)box.append(node('p','13桁を認識できませんでした。手入力または再スキャンしてください。','err'));if(r.alternatives?.length){const details=node('details');details.append(node('summary','別の認識候補'));for(const v of r.alternatives)details.append(node('div',v,'mono'));box.append(details);}const input=node('input');input.type='text';input.value=r.value;input.placeholder='半角英数字13桁';input.autocapitalize='off';input.setAttribute('autocorrect','off');input.autocomplete='off';input.spellcheck=false;input.setAttribute('aria-label',k==='delivery'?'お届け先コード':`商品コード ${i+1}`);input.disabled=busy;const msg=node('p',showErrors?error:'','err');input.oninput=()=>{r.value=input.value;changed();msg.textContent=showErrors?rowError(k,r):'';box.classList.toggle('invalid',showErrors&&!!rowError(k,r));};box.append(input,msg);const a=node('div',null,'actions');const del=button('削除',()=>{if(busy)return;g.rows.splice(i,1);changed();renderAll();});del.disabled=busy;a.append(del);if(k==='product'&&i>0){const up=button('↑ 上へ',()=>{if(busy)return;[g.rows[i-1],g.rows[i]]=[g.rows[i],g.rows[i-1]];changed();renderAll();});up.disabled=busy;a.append(up);}box.append(a);host.append(box);});}
+function renderAll(){render('delivery');render('product');refresh();}
+function makeSourceEditor(k,s,i){const host=$(k+'Regions'),detail=node('details',null,'source'),summary=node('summary',`写真 ${i+1}：回転・範囲指定`);detail.append(summary,node('p','コード1行を左上から右下へドラッグ。複数の範囲を指定できます。指定なしは自動検出。','muted'));const controls=node('div',null,'actions'),stage=node('div',null,'stage'),view=node('canvas'),msg=node('p','','muted');stage.append(view);detail.append(controls,stage,msg);host.append(detail);let base=null,shown=null,start=null,ghost=null,loading=false;
+ const paint=(m,r)=>Object.assign(m.style,{left:r.x0*100+'%',top:r.y0*100+'%',width:(r.x1-r.x0)*100+'%',height:(r.y1-r.y0)*100+'%'});
+ const draw=()=>{stage.querySelectorAll('.mark').forEach(x=>x.remove());s.rects.forEach((r,j)=>{const m=node('span',j+1,'mark');paint(m,r);stage.append(m);});msg.textContent=`回転 ${s.angle}° / 指定 ${s.rects.length}行`;};
+ function update(){if(!base)return;if(shown&&shown!==base)release(shown);shown=s.angle?rotateCanvas(base,s.angle):base;view.width=shown.width;view.height=shown.height;view.getContext('2d').drawImage(shown,0,0);draw();}
+ function rotate(a){if(busy||!base||loading)return;if(s.rects.length&&!confirm('回転すると範囲指定を解除します。'))return;s.angle=((s.angle+a+180)%360+360)%360-180;s.rects=[];update();}
+ for(const [name,fn] of [['左90°',()=>rotate(-90)],['右90°',()=>rotate(90)],['左1°',()=>rotate(-1)],['右1°',()=>rotate(1)],['自動傾き補正',()=>shown&&rotate(-detectSkew(shown))],['回転リセット',()=>rotate(-s.angle)],['最後の範囲を解除',()=>{if(!busy){s.rects.pop();draw();}}],['全範囲解除',()=>{if(!busy){s.rects=[];draw();}}]])controls.append(button(name,fn));
+ detail.ontoggle=async()=>{if(!detail.open||base||loading)return;loading=true;try{base=await imageCanvas(s.file);update();}catch(e){msg.textContent='画像表示失敗：'+e.message;}finally{loading=false;}};
+ const pt=e=>{const b=stage.getBoundingClientRect();return{x:Math.max(0,Math.min(1,(e.clientX-b.left)/b.width)),y:Math.max(0,Math.min(1,(e.clientY-b.top)/b.height))};},rect=(a,b)=>({x0:Math.min(a.x,b.x),x1:Math.max(a.x,b.x),y0:Math.min(a.y,b.y),y1:Math.max(a.y,b.y)});
+ stage.onpointerdown=e=>{if(busy||!base||s.rects.length>=groups[k].max)return;e.preventDefault();start=pt(e);ghost=node('span','','mark');stage.append(ghost);stage.setPointerCapture(e.pointerId);};stage.onpointermove=e=>{if(start&&ghost)paint(ghost,rect(start,pt(e)));};stage.onpointerup=e=>{if(!start)return;const r=rect(start,pt(e));start=null;ghost?.remove();ghost=null;if(r.x1-r.x0>.015&&r.y1-r.y0>.008)s.rects.push(r);draw();};stage.onpointercancel=()=>{start=null;ghost?.remove();ghost=null;};}
+for(const [k,g] of Object.entries(groups)){$(k+'Files').onchange=()=>{g.urls.forEach(URL.revokeObjectURL);g.urls=[];g.sources=[...$(k+'Files').files].map(file=>({file,angle:0,rects:[]}));$(k+'Preview').replaceChildren();$(k+'Regions').replaceChildren();$(k+'Positions').replaceChildren();g.sources.forEach((s,i)=>{const url=URL.createObjectURL(s.file);g.urls.push(url);const im=node('img');im.src=url;im.alt=`写真 ${i+1}`;$(k+'Preview').append(im);makeSourceEditor(k,s,i);});$(k+'Status').textContent=g.sources.length+'枚選択しました。';refresh();};$(k+'Manual').onclick=()=>{if(busy||g.rows.length>=g.max)return;g.rows.push(dataRow());changed();renderAll();};$(k+'Scan').onclick=()=>scan(k);}
+// HMV white serial field: multi-threshold connected components, then local deskew.
+function hmvFieldGeometry(g,w,h){
+ const found=[],n=w*h,seen=new Uint8Array(n),queue=new Int32Array(n),lo=new Int32Array(w),hi=new Int32Array(w);
+ const median=a=>{const b=a.slice().sort((x,y)=>x-y);return b[Math.floor(b.length/2)];};
+ function fit(a){let sx=0,sy=0,sxx=0,sxy=0;for(const [x,y] of a){sx+=x;sy+=y;sxx+=x*x;sxy+=x*y;}const k=(a.length*sxy-sx*sy)/Math.max(1,a.length*sxx-sx*sx);return {k,b:(sy-k*sx)/a.length};}
+ for(const threshold of [185,210,155,230,125]){
+  seen.fill(0);
+  for(let start=0;start<n;start++){
+   if(seen[start]||g[start]<threshold)continue;
+   let head=0,tail=1,x0=w,x1=0,y0=h,y1=0;queue[0]=start;seen[start]=1;
+   while(head<tail){const p=queue[head++],y=Math.floor(p/w),x=p-y*w;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);
+    for(let dy=-1;dy<=1;dy++){const yy=y+dy;if(yy<0||yy>=h)continue;for(let dx=-1;dx<=1;dx++){const xx=x+dx;if(xx<0||xx>=w||(!dx&&!dy))continue;const z=yy*w+xx;if(!seen[z]&&g[z]>=threshold){seen[z]=1;queue[tail++]=z;}}}
+   }
+   const ww=x1-x0+1,hh=y1-y0+1;if(ww<Math.max(50,w*.035)||hh<8||ww/hh<2.8||ww/hh>25||tail/(ww*hh)<.30)continue;
+   lo.fill(h,x0,x1+1);hi.fill(-1,x0,x1+1);
+   for(let i=0;i<tail;i++){const p=queue[i],y=Math.floor(p/w),x=p-y*w;lo[x]=Math.min(lo[x],y);hi[x]=Math.max(hi[x],y);}
+   const tops=[],bottoms=[],thickness=[];
+   for(let x=Math.ceil(x0+ww*.10);x<=x1-ww*.10;x+=Math.max(1,Math.floor(ww/90))){if(hi[x]<lo[x])continue;tops.push([x,lo[x]]);bottoms.push([x,hi[x]]);thickness.push(hi[x]-lo[x]+1);}
+   if(tops.length<12)continue;const thick=median(thickness),ratio=ww/thick;if(thick<9||ratio<5.5||ratio>17.5)continue;
+   const top=fit(tops),bottom=fit(bottoms),res=median(tops.map(([x,y])=>Math.abs(y-top.k*x-top.b)))+median(bottoms.map(([x,y])=>Math.abs(y-bottom.k*x-bottom.b)));
+   if(Math.abs(top.k)>.6||Math.abs(bottom.k)>.6||res>thick*.27||Math.abs(top.k-bottom.k)*ww>thick*.8)continue;
+   // Dark glyphs must be distributed across the inner white rectangle, not only along an edge.
+   let dark=0,light=0,occupied=0;const bins=new Uint32Array(13),counts=new Uint32Array(13);
+   for(let x=Math.ceil(x0+ww*.17);x<=x1-ww*.17;x++){
+    const a=top.k*x+top.b,b=bottom.k*x+bottom.b;const bin=Math.min(12,Math.floor((x-x0-ww*.17)/(ww*.66)*13));
+    for(let y=Math.max(0,Math.ceil(a+(b-a)*.23));y<=Math.min(h-1,Math.floor(b-(b-a)*.23));y++){
+     const v=g[y*w+x];counts[bin]++;if(v<threshold-32){dark++;bins[bin]++;}if(v>=threshold)light++;
+    }
+   }
+   for(let i=0;i<13;i++)if(bins[i]>counts[i]*.025)occupied++;
+   const frac=dark/Math.max(1,dark+light);if(occupied<7||frac<.025||frac>.65||light<30)continue;
+   // Keep the field interior, excluding the outline; individual slant is corrected by orientedCrop.
+   const l=x0+ww*.045,r=x1-ww*.045,at=(x,f)=>top.k*x+top.b+(bottom.k*x+bottom.b-top.k*x-top.b)*f;
+   const q=[{x:l,y:at(l,.13)},{x:r,y:at(r,.13)},{x:r,y:at(r,.88)},{x:l,y:at(l,.88)}];
+   const bbox={x0:l,x1:r,y0:Math.min(q[0].y,q[1].y),y1:Math.max(q[2].y,q[3].y)};
+   if(q.some(p=>p.y<0||p.y>=h))continue;
+   const score=occupied*2-res/thick*8-Math.abs(ratio-10)*.5+Math.min(1,tail/(ww*hh));
+   const item={q,bbox,score};const old=found.findIndex(z=>sameRow(z,item));if(old<0)found.push(item);else if(found[old].score<score)found[old]=item;
+  }
+ }
+ // In a dense sheet, actual fields have comparable widths; reject merged card headers.
+ if(found.length>=5){const typical=median(found.map(t=>t.bbox.x1-t.bbox.x0));return found.filter(t=>{const width=t.bbox.x1-t.bbox.x0;return width>=typical*.48&&width<=typical*1.70;});}
+ return found;
+}
+
+
+function sortHmvTargets(targets){
+ // Group overlapping horizontal fields into columns, then read top-to-bottom in each column.
+ const columns=[];for(const t of targets.slice().sort((a,b)=>(a.bbox.x0+a.bbox.x1)-(b.bbox.x0+b.bbox.x1))){
+  const b=t.bbox,mid=(b.x0+b.x1)/2,width=b.x1-b.x0;
+  let col=columns.find(c=>Math.abs(c.mid-mid)<Math.min(c.width,width)*.46);
+  if(!col){col={mid,width,rows:[]};columns.push(col);}
+  const n=col.rows.length;col.mid=(col.mid*n+mid)/(n+1);col.width=(col.width*n+width)/(n+1);col.rows.push(t);
+ }
+ return columns.sort((a,b)=>a.mid-b.mid).flatMap(c=>c.rows.sort((a,b)=>a.bbox.y0-b.bbox.y0));
+}
+function hmvTargets(src){
+ const d=sampleCanvas(src,1800);try{const sx=(src.width-1)/Math.max(1,d.width-1),sy=(src.height-1)/Math.max(1,d.height-1);
+  return sortHmvTargets(hmvFieldGeometry(grayPixels(d),d.width,d.height).map(r=>({hmv:true,quad:r.q.map(p=>({x:p.x/Math.max(1,d.width-1),y:p.y/Math.max(1,d.height-1)})),bbox:{x0:r.bbox.x0*sx,x1:r.bbox.x1*sx,y0:r.bbox.y0*sy,y1:r.bbox.y1*sy}})));
+ }finally{release(d);}
+}
+function showDetectedPositions(k,c,targets,index){
+ const host=$(k+'Positions');if(!host||!targets.length)return;
+ const d=sampleCanvas(c,1100);try{const ctx=d.getContext('2d'),sx=d.width/c.width,sy=d.height/c.height;ctx.lineWidth=Math.max(2,d.width/350);ctx.font=`bold ${Math.max(13,d.width/65)}px sans-serif`;ctx.textBaseline='top';
+  targets.forEach((t,i)=>{const b=t.bbox,x=b.x0*sx,y=b.y0*sy,w=(b.x1-b.x0)*sx,h=(b.y1-b.y0)*sy;ctx.strokeStyle='#e7278b';ctx.strokeRect(x,y,w,h);const label=String(i+1),lh=Math.max(16,d.width/55),lw=ctx.measureText(label).width+8;ctx.fillStyle='#b51869';ctx.fillRect(x,Math.max(0,y-lh),lw,lh);ctx.fillStyle='#fff';ctx.fillText(label,x+4,Math.max(0,y-lh)+1);});
+  const detail=node('details',null,'optional'),summary=node('summary',`写真 ${index+1}：検出位置 ${targets.length}件（タップして確認）`),img=node('img');img.alt='シリアル欄の検出位置';img.style.cssText='display:block;width:100%;height:auto;border-radius:6px;margin-top:8px';img.src=d.toDataURL('image/jpeg',.85);detail.append(summary,img);host.append(detail);
+ }finally{release(d);}
+}
+
+// Same target-selection and row-recognition workflow as the Ikonoijoy V10.0 scanner.
+async function findTargets(worker,c,manualRects,expectedCount){
+ if(manualRects.length)return {c,targets:manualRects.map(r=>({manual:true,bbox:{x0:r.x0*c.width,x1:r.x1*c.width,y0:r.y0*c.height,y1:r.y1*c.height}}))};
+ let hmv=[];try{hmv=hmvTargets(c);}catch{}
+ // Strong geometric candidates take precedence. When the number is known, supplement only if needed.
+ if(hmv.length>=30||(expectedCount&&hmv.length===expectedCount)||(!expectedCount&&hmv.length>=1))return {c,targets:hmv};
+ let printed=[],anchored=[];
+ if(!hmv.length)try{printed=printedTargets(c);}catch{}
+ if(!hmv.length&&!printed.length&&$('deskew').checked){const a=detectSkew(c);if(a){const d=rotateCanvas(c,-a);release(c);c=d;}}
+ if(!hmv.length&&!printed.length)try{printed=printedTargets(c);}catch{}
+ if(!hmv.length)try{anchored=qrTargets(c);}catch{}
+ let first={};try{await worker.setParameters({tessedit_pageseg_mode:'11',tessedit_char_whitelist:''});first=(await worker.recognize(c,{}, {blocks:true,text:true})).data;}catch{}
+ const extraQR=anchored.filter(r=>!printed.some(t=>sameRow(t,r)));const primary=[...hmv,...printed,...extraQR];const strict=candidateRegions(first,c).filter(r=>!primary.some(t=>sameRow(t,r)));
+ return {c,targets:hmv.length?sortHmvTargets([...primary,...strict]):[...primary,...strict].sort((a,b)=>a.bbox.y0-b.bbox.y0||a.bbox.x0-b.bbox.x0)};
+}
+async function readTarget(worker,c,t,index,precise,legacy){
+ let d;try{
+ let r;if(t.hmv){
+  d=orientedCrop(c,t);const readRow=img=>reread(worker,img,{manual:true,aligned:$('deskew').checked,bbox:{x0:0,y0:0,x1:img.width,y1:img.height}},index,precise,legacy);
+  r=await readRow(d);
+  if(!r.code){ // Retry a slightly wider crop to recover clipped edge glyphs, without including the label.
+   let retry;try{retry=orientedCrop(c,t,.35,.35);const rr=await readRow(retry);if(rr.code)r=rr;}finally{release(retry);}
+  }
+  r.crop=crop(c,t.bbox,true);r.pass='HMV白枠・個別傾き補正・行＋文字認識';r.manual=false;return r;
+ }if(t.qr||t.printed){d=orientedCrop(c,t);const readRow=img=>reread(worker,img,{manual:true,aligned:!!t.printed,bbox:{x0:0,y0:0,x1:img.width,y1:img.height}},index,precise,legacy);r=await readRow(d);if(!r.code){let retry;try{retry=orientedCrop(c,t,1.8,0);const rr=await readRow(retry);if(rr.code){r=rr;r.edgeRetry=true;}}catch{}finally{release(retry);}}let view;try{view=orientedCrop(c,t,1.8,1.8);r.crop=crop(view,{x0:0,y0:0,x1:view.width,y1:view.height});}finally{release(view);}r.pass=(t.printed?'文字配置・シリアル欄（QR復号不要）':'QR左側・シリアル欄')+(r.edgeRetry?'・左余白再認識':'');r.manual=false;}else{r=await reread(worker,c,t,index,precise,legacy);if(t.strictFallback){r.pass='独立13桁・QR未確認';r.strictFallback=true;if(r.code!==t.seed){r.code='';r.pass='独立13桁候補・再認識不一致';r.alternatives=[];r.votes=[];r.glyphChecks=[];r.agreement=0;}}}
+ return r;
+ }finally{release(d);}
+}
+async function scan(k){const g=groups[k];if(busy||!g.sources.length)return;if(g.rows.length&&!confirm('このカード種別の現在の一覧を置き換えますか？'))return;busy=true;showErrors=false;g.rows=[];changed();renderAll();const status=$(k+'Status'),progress=$(k+'Progress');progress.value=0;$(k+'Positions').replaceChildren();let w,legacy,miss=0,overflow=0,processed=0;const precise=$('precision').checked,opts={load_system_dawg:'0',load_freq_dawg:'0',load_punc_dawg:'0',load_number_dawg:'0'};
+ try{if(!window.Tesseract)throw Error('OCRライブラリを読み込めません。ネット接続を確認してください。');status.textContent='OCRを準備中…';w=await Tesseract.createWorker('eng',1,{},opts);if(precise){status.textContent='別方式OCRを準備中…';let expired=false,timer;try{const pending=Tesseract.createWorker('eng',0,{legacyCore:true,legacyLang:true,cachePath:'serial-scanner-legacy-v6',errorHandler:()=>{}},opts).then(async x=>{if(expired){await x.terminate();return null;}return x;});legacy=await Promise.race([pending,new Promise((_,reject)=>{timer=setTimeout(()=>{expired=true;reject(Error('時間超過'));},45000);})]);await legacy?.setParameters({classify_enable_learning:'0'});}catch{expired=true;if(legacy)try{await legacy.terminate();}catch{}legacy=null;}finally{clearTimeout(timer);}}
+ for(const [i,s] of g.sources.entries()){let c;try{status.textContent=`写真 ${i+1}/${g.sources.length}：位置を検出中…`;c=await imageCanvas(s.file);if(s.angle){const d=rotateCanvas(c,s.angle);release(c);c=d;}const expectedCount=k==='delivery'?1:g.sources.length===1?Number($('expected').value)||0:0;const located=await findTargets(w,c,s.rects,expectedCount);c=located.c;const targets=located.targets;showDetectedPositions(k,c,targets,i);await w.setParameters({tessedit_pageseg_mode:'7',tessedit_char_whitelist:OCR_CHARS});
+ if(!targets.length){miss++;if(g.rows.length<g.max)g.rows.push(dataRow('',{photo:i+1,crop:crop(c,{x0:0,y0:0,x1:c.width,y1:c.height}),manualEntry:false}));else overflow++;}
+ for(const [j,t] of targets.entries()){progress.value=(i+j/Math.max(1,targets.length))/g.sources.length;if(g.rows.length>=g.max){overflow++;continue;}status.textContent=`写真 ${i+1}/${g.sources.length}：${j+1}/${targets.length}件を認識中…（検出 ${targets.length}件）`;try{const r=await readTarget(w,c,t,i,precise,legacy);if(!r.code)miss++;g.rows.push(dataRow(r.code,{...r,manualEntry:false}));}catch(e){miss++;g.rows.push(dataRow('',{photo:i+1,crop:crop(c,t.bbox,true),manualEntry:false}));}}
+ }catch(e){miss++;if(g.rows.length<g.max)g.rows.push(dataRow('',{photo:i+1,manualEntry:false}));else overflow++;}finally{release(c);}processed++;progress.value=processed/g.sources.length;renderAll();}
+ status.textContent=`${g.rows.filter(r=>valid(r.value)).length}件の候補。${miss?'未検出・失敗 '+miss+'件。':''}${overflow?'上限を超えた候補 '+overflow+'件（未追加）。':''}${precise&&!legacy?'別方式OCRは利用できませんでした。':''} ${k==='product'&&$('expected').value&&Number($('expected').value)!==g.rows.filter(r=>valid(r.value)).length?'予定件数と一致していません。検出位置を確認してください。':''} 原本と件数・文字を確認してください。`;
+ }catch(e){status.textContent='読み取りエラー：'+e.message;}finally{if(legacy)try{await legacy.terminate();}catch{}if(w)try{await w.terminate();}catch{}busy=false;renderAll();}}
+$('riskOnly').onchange=()=>render('product');$('expected').oninput=changed;$('reviewed').onchange=refresh;$('validate').onclick=()=>{showErrors=true;$('riskOnly').checked=false;renderAll();const err=issues();if(!err.length){$('validation').textContent='形式・件数・重複チェックに問題はありません。原本との照合は必要です。';return;}document.querySelector('.result.invalid')?.scrollIntoView({block:'center'});};
+$('bulkToggle').onclick=()=>{$('bulkArea').hidden=!$('bulkArea').hidden;if(!$('bulkArea').hidden)$('bulk').value=getValues('product').join('\n');};$('bulkApply').onclick=()=>{if(busy)return;const v=$('bulk').value.trim().split(/[\s,]+/).filter(Boolean);if(v.length>30||v.some(x=>!valid(x))){$('bulkError').textContent='13桁の半角英数字を最大30件入力してください。';return;}const old=groups.product.rows;groups.product.rows=v.map((x,i)=>old[i]?{...old[i],value:x}:dataRow(x));$('bulkError').textContent='';$('bulkArea').hidden=true;changed();renderAll();};
+async function copy(id,status){const e=$(id);if(!e.value)return;try{await navigator.clipboard.writeText(e.value);$(status).textContent='コピーしました。';}catch{e.focus();e.select();e.setSelectionRange(0,e.value.length);$(status).textContent='自動コピーできません。選択した文字を手動でコピーしてください。';}}
+$('copyAll').onclick=()=>copy('output','copyStatus');$('copyDelivery').onclick=()=>copy('deliveryOut','copyStatus');$('copyProducts').onclick=()=>copy('productOut','copyStatus');
+async function hmvBookmark(){
+ const fail=m=>{throw Error(m);};const delay=ms=>new Promise(r=>setTimeout(r,ms));let phase='画面確認';
+ const lock='__serialScannerHMV15Running';let acquired=false;
+ try{
+ if(location.origin!=='https://yoyaku.hmv.co.jp')fail('HMVのお届け先登録サイトで実行してください。');
+ if(window[lock])fail('入力支援を実行中です。');window[lock]=true;acquired=true;
+ const visible=e=>!!e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden'&&getComputedStyle(e).display!=='none';
+ function fields(){
+  const roots=[...document.querySelectorAll('#delivery_input')].filter(e=>visible(e)&&e.querySelector('.orderstep .step2.current'));
+  if(roots.length!==1)fail('STEP2の表示中の登録画面を特定できません。');
+  const root=roots[0];const form=root.querySelector('form[method="post"][action="/delivery/register/code/"]');
+  if(!form)fail('HMVのコード登録フォームが見つかりません。');
+  const delivery=form.querySelector('input#order_code[name="order_code"]');const list=form.querySelector('ul#itemcode_list');
+  const products=list?[...list.querySelectorAll('input.item_code[name="item_code[]"]')]:[];
+  if(!visible(delivery)||!list||!products.length||products.length>30||[delivery,...products].some(e=>!visible(e)||e.disabled||e.readOnly||e.type!=='text'))fail('お届け先または商品入力欄を安全に特定できません。');
+  return {delivery,products,list};
+ }
+ let f=fields();const raw=prompt('確認済みの一括入力用コードを貼り付けてください（お届け先1件＋商品1〜30件）。登録確定は行いません。');if(raw===null)return;
+ const codes=raw.trim().split(/[\s,]+/).filter(Boolean);if(codes.length<2||codes.length>31||codes.some(c=>!/^[A-Za-z0-9]{13}$/.test(c))||new Set(codes).size!==codes.length)fail('13桁の半角英数字を、お届け先1件＋商品1〜30件、重複なしで入力してください。');
+ const n=codes.length-1;
+ function compatible(f){const all=[f.delivery,...f.products];for(let i=0;i<all.length;i++){if(all[i].value!==''&&all[i].value!==codes[i])fail(`${i===0?'お届け先':'商品'+i+'番目'}に異なる入力済みコードがあります。上書きせず停止します。`);}}
+ compatible(f);if(!confirm(`お届け先1件と商品${n}件を入力します。既に同じ内容の欄は変更しません。登録確定はしません。よろしいですか？`))return;
+ phase='商品欄追加';
+ for(let i=0;f.products.length<n&&i<30;i++){
+  const prev=f.products.length;const add=f.list.querySelector('a#item_code_add');if(!visible(add)||add.getAttribute('aria-disabled')==='true')fail('項目追加ボタンを利用できません。商品欄を手動で増やしてから再実行してください。');add.click();
+  for(let j=0;j<50;j++){await delay(80);f=fields();if(f.products.length>prev)break;}
+  if(f.products.length<=prev)fail('商品欄を追加できませんでした。');compatible(f);
+ }
+ f=fields();compatible(f);if(f.products.length<n)fail('商品入力欄が足りません。');
+ phase='コード入力';const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;
+ for(let i=0;i<codes.length;i++){
+  f=fields();compatible(f);const e=i===0?f.delivery:f.products[i-1];if(!e)fail('入力欄が見つかりません。');if(e.value===codes[i])continue;
+  try{e.focus({preventScroll:true});}catch{e.focus();}
+  setter.call(e,codes[i]);e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));e.blur();await delay(120);
+ }
+ phase='入力結果確認';f=fields();compatible(f);const actual=[f.delivery,...f.products.slice(0,n)];if(actual.length!==codes.length||actual.some((e,i)=>e.value!==codes[i]))fail('入力内容を確認できませんでした。各欄を手動で確認してください。');
+ alert(`お届け先1件、商品${n}件の入力欄に反映しました。HMV側のコードチェック・エラー表示を確認し、ご自身で「住所入力へ進む」を押してください。登録はまだ完了していません。`);
+ }catch(e){alert('【'+phase+'】'+e.message+'\n途中で欄が追加・入力された場合は、画面を確認してください。');}finally{if(acquired)delete window[lock];}
+}
+$('bookmarkCode').value='javascript:void('+encodeURIComponent('('+hmvBookmark.toString()+')()')+')';
+function showGuide(name){for(const b of document.querySelectorAll('[data-guide]'))b.setAttribute('aria-expanded',String(b.dataset.guide===name));for(const [id,key] of [['guideSafari','safari'],['guideChrome','chrome'],['guideGoogle','google']])$(id).hidden=key!==name;const panel=$('bookmarkPanel');panel.hidden=!['safari','chrome'].includes(name);if(!panel.hidden){$(name==='safari'?'setupSafari':'setupChrome').append(panel);$('bookmarkStatus').textContent='';$('bookmarkRaw').open=false;}}
+for(const b of document.querySelectorAll('[data-guide]'))b.addEventListener('click',()=>showGuide(b.getAttribute('aria-expanded')==='true'?'':b.dataset.guide));$('showChrome').addEventListener('click',()=>showGuide('chrome'));
+$('bookmarkCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('bookmarkCode').value);$('bookmarkStatus').textContent='コピーしました。ブックマークのURL欄へ貼り付けて保存してください。';}catch{$('bookmarkRaw').open=true;const field=$('bookmarkCode');field.focus();field.select();field.setSelectionRange(0,field.value.length);$('bookmarkStatus').textContent='自動コピーできません。表示されたコードを手動でコピーしてください。';}});
+
+renderAll();
+</script></body></html>
